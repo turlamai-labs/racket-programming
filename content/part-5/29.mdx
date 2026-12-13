@@ -72,13 +72,13 @@
 
 如果希望用 HTML、CSS 和 JavaScript 表达界面，同时将应用逻辑保留在 Racket 中，可以采用 [Glaze](https://github.com/turlamai/glaze)。
 
-Glaze 把 Web 界面放在桌面操作系统的 WebView 中，而不是要求用户打开浏览器。界面通过明确的 API 调用 Racket 后端。Windows、macOS 和 Linux 可以共享大部分界面代码，但仍需各自的 WebView 运行环境。
+Glaze 将 Web 界面嵌入桌面应用的 WebView，而不是要求用户另开浏览器。界面通过约定的 API 调用 Racket 后端。采用这一方案可以共享大部分 Web 界面代码，但各平台仍有不同的 WebView 运行环境、行为和打包要求，实际兼容性需要分别验证。
 
 ## 路线三：Rivet，平台原生界面
 
 [Rivet](https://github.com/turlamai/rivet) 采用另一种分工：Racket 负责共享业务逻辑，Windows 使用 WinUI 3，macOS 使用 SwiftUI，Linux 使用 GTK4。各平台界面通过类型化的接口调用同一个 Racket 后端。
 
-这种方式可以直接使用平台的界面能力，代价是需要维护不同平台的界面代码，并安装相应的开发工具链。
+这种方式可以直接使用平台的界面能力，代价是需要维护不同平台的界面实现、工具链和验收环境。共享业务核心并不意味着各平台的交互细节或可访问性行为自动一致。
 
 ![三种 GUI 路线：从同一业务逻辑到不同界面](/images/gui-three-routes.svg)
 
@@ -106,6 +106,6 @@ Glaze 把 Web 界面放在桌面操作系统的 WebView 中，而不是要求用
   (check-equal? (reopen (finish milk)) milk))
 ```
 
-随后在 GUI 示例中增加 reopen 和撤销按钮，参照完成按钮的写法更新 current-task，再依据 task-done? 更新文字。想一想：如果明天换了一种界面技术，哪些代码能够原封不动地留下来？
+随后在 GUI 示例中增加 reopen 和撤销按钮，参照完成按钮的写法更新 current-task，再依据 task-done? 更新文字。手动验证完成、撤销、再次完成三种操作，检查显示与业务状态是否一致。试着区分更换界面技术时可以复用的业务代码与需要改写的适配代码。
 
 下一章使用 Glaze 开发第一个桌面应用。想深入内置控件与自绘，可以阅读附录 4、5；跨框架的状态、事件与派生视图设计见[附录 6](/book/appendix/chapter/6/)。
