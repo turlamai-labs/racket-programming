@@ -6,7 +6,7 @@
 
 ## 先认识界面的三种语言
 
-HTML 描述页面有哪些元素，例如标题和按钮；CSS 描述这些元素如何排列、使用什么颜色和尺寸；JavaScript 负责响应点击等交互。WebView 是操作系统提供的页面渲染组件，可以将这些页面嵌入桌面窗口。它不是要求用户另开浏览器。
+HTML 描述页面有哪些元素，例如标题和按钮；CSS 描述这些元素如何排列、使用什么颜色和尺寸；JavaScript 负责响应点击等交互。WebView 是可嵌入桌面窗口的 Web 内容渲染组件；其运行时可能由操作系统提供，也可能需要单独安装。它不是要求用户另开浏览器。
 
 Racket 在这个例子里负责生成问候语。界面将用户输入交给 Racket，Racket 返回结果，再由 JavaScript 更新页面。
 
@@ -14,7 +14,7 @@ Racket 在这个例子里负责生成问候语。界面将用户输入交给 Rac
 
 ## 安装与创建项目
 
-本章按 [Glaze 固定源码修订](https://github.com/turlamai/glaze/tree/47bd2f09f5e21a1e9cfb34572f4d897f5a142944)（info.rkt 包版本 0.20，release-version 0.20.0）核对。建议使用完整 Racket CS 9.3，并在新的 Racket 用户包环境中练习。下面固定 Glaze 直接依赖的源码版本；传递依赖仍由包管理器解析，不是完整锁文件。若使用其他版本，先读对应入门文档，勿混用两套 API。
+本章按 [Glaze 固定源码修订](https://github.com/turlamai/glaze/tree/47bd2f09f5e21a1e9cfb34572f4d897f5a142944)（info.rkt 包版本 0.20，release-version 0.20.0）核对。建议使用完整 Racket CS 9.3，并在新的 Racket 用户包环境中练习。下面固定 Glaze 本身的源码版本；Glaze 声明的其他依赖仍由包管理器解析，这并不构成完整依赖锁定。若使用其他版本，先读对应入门文档，勿混用两套 API。
 
 ```sh
 racket --version
@@ -28,7 +28,7 @@ raco glaze doctor --json
 
 Windows 需要 WebView2 Runtime；macOS 使用 WKWebView，需要图形会话；Linux 需要 GTK 3、WebKitGTK 和图形会话。doctor 用于检查依赖，不等于已经验证窗口可用。具体平台要求以 [Glaze 官方入门指南](https://github.com/turlamai/glaze/blob/47bd2f09f5e21a1e9cfb34572f4d897f5a142944/docs/getting-started.md) 为准；当前安装诊断可输出机器可读结果；inspect 用于查看项目入口、契约和验证边界。不要把缺失原生运行时的错误用外部浏览器替代。
 
-初次创建后先认识三个文件：
+初次创建后先认识这些文件：
 
 | 文件 | 用途 |
 |---|---|
@@ -37,6 +37,7 @@ Windows 需要 WebView2 Runtime；macOS 使用 WKWebView，需要图形会话；
 | glaze.rktd | 指定 Schema 模块、导出绑定和基线路径 |
 | glaze-schema.json | 应用 API 的兼容性基线 |
 | verify.rkt | 生成的原生窗口检查入口 |
+| AGENTS.md | 项目局部的编辑范围和验证约定 |
 
 ## 第一步：编写 Racket 后端
 
@@ -120,14 +121,14 @@ raco glaze schema check --json
 raco glaze dev
 ```
 
-首次新增 greet 后，检查应能识别契约变化；确认这是有意增加的 API，再更新基线。不要为了通过检查而覆盖不兼容变化。打开窗口后输入 Ada，点击按钮，预期显示“你好，Ada！”。关闭窗口再运行：
+按照固定版本的入门指南，新增 greet 后应识别为相对于空路由基线的兼容性新增，而不自动改写基线。确认这是有意增加的 API，再更新并复核基线。不要为了通过检查而覆盖不兼容变化。打开窗口后输入 Ada，点击按钮，预期显示“你好，Ada！”。关闭窗口再运行：
 
 ```sh
 raco glaze verify
 raco glaze build --name myapp
 ```
 
-verify 检查原生窗口等基础运行条件，不等于已经验证本章按钮业务功能。build 生成分发产物；真正发布还需要目标平台测试及适用的签名流程。
+固定版本生成的 `verify.rkt` 独立打开标准 Glaze 页面，检查窗口标题、URL 并捕获非空 PNG；它不等于本章问候按钮的端到端验收。实际应用仍需要针对输入、成功响应与错误反馈编写或执行相应测试。build 生成分发产物；真正发布还需要目标平台测试及适用的签名流程。
 
 本章固定版本的 run-app 默认采用 HTTP 适配器，但仍在原生 WebView 内运行；也可以显式使用 #:transport 'native 选择 GLZ1。后者不需要本地 TCP 作为前后端调用载体。界面桥接、应用契约与授权不是一回事：系统插件需要明确的 capability 范围，不能因为有类型化 API 就默认授权文件、Shell 或任意网络访问。第 46 章的 Keel 实验只说明共享值与契约，不定义 Glaze 的传输帧。不要把本地 API 调用理解为必须访问互联网，也不要假设打包后自动具备跨平台发布资格。
 
