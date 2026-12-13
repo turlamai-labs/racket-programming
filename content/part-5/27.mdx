@@ -53,7 +53,7 @@ Racket 自带一套 GUI 框架，`frame%`、`button%`、`canvas%` 全是类—�
 
 ## 构造参数与字段：init、init-field、field
 
-类的字段有三种声明方式，区别在于“初始值从哪来”和“外部能不能碰”。
+本节区分初始化参数与实例字段，并介绍私有字段、公有字段及同时作为初始化参数的公有字段。
 
 `init-field` 同时声明一个构造参数和一个公有字段，最常用：
 
@@ -72,9 +72,9 @@ Racket 自带一套 GUI 框架，`frame%`、`button%`、`canvas%` 全是类—�
 
 `init` 也声明构造参数，但它只是构造时拿来用的临时变量。
 
-**`init` 声明的只是构造参数，方法里访问不到；`init-field` 才是真正的字段。**
+**`init` 声明初始化参数而不建立字段，不能在方法体中直接引用该参数；`init-field` 同时建立公有字段。**
 
-官方规则是：只有 `init-field` 声明的初始化变量才能在方法里用，`init` 声明的在方法里引用会直接报错。只想在构造时用一下某个值、不想长期存着，就用 `init`。
+官方规则是：只有 `init-field` 声明的初始化变量才能在方法里用，`init` 声明的在方法里引用会直接报错。若只需在初始化期间使用一个值，可用 `init`；若方法之后还需使用该值，可以在初始化期间将其保存到私有字段，或按接口需要声明为 `init-field`。
 
 `field` 声明一个带默认值的公有字段，不接构造参数：`(field [count 0])`。
 
@@ -88,7 +88,7 @@ Racket 自带一套 GUI 框架，`frame%`、`button%`、`canvas%` 全是类—�
 
 **`define` 出来的是私有字段，外部读不到也改不了。**
 
-外部读写公有字段用 `get-field` 和 `set-field!`：
+外部可用 `get-field` 和 `set-field!` 访问公有字段。直接修改公有字段不会自动执行自定义方法中的校验逻辑；需要维护业务不变式时，可使用私有字段与受控方法：
 
 ```racket
 (define p2 (new person% [name "Bob"] [age 30]))
@@ -97,7 +97,7 @@ Racket 自带一套 GUI 框架，`frame%`、`button%`、`canvas%` 全是类—�
 (get-field age p2) ;; 31
 ```
 
-子类要用父类的公有字段，还得先用 `inherit-field` 把名字引进作用域——光继承不够，得声明“我要用它”。这点下一节就会遇到。
+若要在子类的类表达式中直接以字段名引用父类公有字段，可通过 `inherit-field` 引入相应名称。它控制的是词法可见性，不决定字段是否被继承；也可以通过适用的公有字段访问接口访问该字段。这点下一节就会遇到。
 
 ## 方法的可见性：public 与 private
 
@@ -142,7 +142,7 @@ Racket 自带一套 GUI 框架，`frame%`、`button%`、`canvas%` 全是类—�
 ;; "Carol is studying"
 ```
 
-注意 `(new student% [name "Carol"] [age 20])` 里，`name` 和 `age` 不是 `student%` 自己声明的，但 Racket 会把它们自动往上传给父类的 `init-field`。
+注意 `(new student% [name "Carol"] [age 20])` 里，`name` 和 `age` 不是 `student%` 自己声明的。尚未被当前类的初始化变量接收的具名参数会通过父类初始化调用向上传递，本例由 `(super-new)` 将其交给 `person%`。
 
 方法也能重写：父类用 `define/public` 定义的 `info`，子类用 `define/override` 覆盖，再用 `(super info)` 调用父类原版：
 
@@ -178,7 +178,7 @@ Racket 自带一套 GUI 框架，`frame%`、`button%`、`canvas%` 全是类—�
 ;; printing...
 ```
 
-`class*` 比普通的 `class` 多了一组接口列表。如果类没实现接口里声明的所有方法，定义类时就会直接报错——接口的价值就在这层检查。
+`class*` 比普通的 `class` 多了一组接口列表。如果结果类没有提供接口要求的方法（可以由父类继承），求值类表达式时会报告错误。接口检查并不自动证明方法满足所有业务行为约定。
 
 ## Mixin：给类动态加料
 
