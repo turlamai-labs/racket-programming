@@ -14,7 +14,7 @@
 
 ## custodian：给资源配个管家
 
-`make-custodian` 造一个新管家。`current-custodian` 是个参数，决定“接下来新建的资源归谁管”：
+`make-custodian` 造一个新管家。`current-custodian` 是个参数，为接下来创建的受支持资源指定管理者；它不会自动接管此前创建的所有资源：
 
 ```racket
 (define worker-box (make-custodian))
@@ -139,7 +139,7 @@ custodian 真正的杀手锏不是“管一堆资源”，而是“管一堆会�
 ;; 列出 service-box 直接管理的资源和子管家
 ```
 
-`box` 必须是 `(current-custodian)` 的下级，否则报契约错误——`cust` 要严格从属于 `super`。这个设计是故意的：一个管家只能在被授权的范围内盘点资源，防止子模块偷看兄弟名下的东西。所以 `(custodian-managed-list c 'threads)` 这种写法跑不通，`'threads` 不是管家。 **第二个参数验的是权限，不是类型。**
+第一个参数必须严格从属于第二个参数 `super`（直接或间接下级），否则报告契约错误。此处传入 `(current-custodian)` 作为 `super`；接口并不要求第二个参数一定是当前管家。层级检查限制了资源枚举范围，但不能单凭这一接口构成完整的安全隔离。所以 `(custodian-managed-list c 'threads)` 这种写法跑不通，`'threads` 不是管家。 **第二个参数验的是权限，不是类型。**
 
 返回的列表包含直接管理的对象（端口、线程等）和直接子管家。想数其中线程有几个，按类型过滤：
 
@@ -154,7 +154,7 @@ custodian 真正的杀手锏不是“管一堆资源”，而是“管一堆会�
 (custodian-shutdown-all box)
 ```
 
-已经关闭的 custodian 不再管理活跃资源；调用时仍须满足 custodian-managed-list 的参数与层级要求。
+当第一个参数已经关闭且仍满足层级要求时，`custodian-managed-list` 返回空列表。如果它的上级已经关闭，原来的从属关系可能不再满足接口要求。
 
 ## 关闭是强制的，没有协商
 
@@ -162,7 +162,7 @@ custodian 真正的杀手锏不是“管一堆资源”，而是“管一堆会�
 
 所以它最适合的资源是“可丢弃”的：一次请求的连接、一批临时任务、一个插件的运行环境。如果你的线程在做不可中断的事（比如正在写数据库），就该用更软的机制——让线程监听一个通道信号、自己走到安全点再退出，custodian 只兜最后的底。
 
-被关掉的资源也不能再用了。一个已终止的线程，`thread-wait` 它能正常返回（等它结束），但你别指望它还能跑代码。动手前用 `custodian-shut-down?` 探一下，避免对一具尸体操作。
+已经关闭的端口不能继续正常读写，已终止的线程不能恢复执行，但仍可用 `thread-wait` 等待其结束。检查 `custodian-shut-down?` 可以了解当前状态，却不能保证下一次操作前不会发生并发关闭。
 
 ## 并发：先理解等待与消息
 
@@ -314,7 +314,7 @@ sync/timeout 用 #f 表示超时，但事件本身也可能产生 #f。可以使
 
 ## 内存限额与计量
 
-custodian 还能限额：`custodian-limit-memory` 给管家设一个内存上限，该机制依赖运行时支持与内存计量，在垃圾回收过程中检查限额，不能视为精确的实时硬上限。但这里藏着一把暗刃，和直觉相反——`parameterize` 换的只是“新资源归谁管”，可线程跑起来之后分配的内存，算在管这个线程的管家头上，不是 `parameterize` 里那个新管家：
+custodian 还能限额：`custodian-limit-memory` 给管家设一个内存上限，该机制依赖运行时支持（可用 `custodian-memory-accounting-available?` 检查），在垃圾回收过程中检查限额，不能视为精确的实时硬上限。但这里藏着一把暗刃，和直觉相反——`parameterize` 换的只是“新资源归谁管”，可线程跑起来之后分配的内存，算在管这个线程的管家头上，不是 `parameterize` 里那个新管家：
 
 ```racket
 (parameterize ([current-custodian (make-custodian)])
