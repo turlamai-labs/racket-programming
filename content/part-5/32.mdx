@@ -12,7 +12,7 @@ Glaze 用共享的 HTML/CSS/JavaScript 界面在 WebView 中渲染。Rivet 采�
 
 ## 安装与运行
 
-本章按 [Rivet 固定源码修订](https://github.com/turlamai/rivet/tree/1e36e554b64b8881483ed3e4a80405f49cae543c)（包版本 0.17，release-version 0.17.0）核对。需要 Racket CS 9.0 或更新版本，建议完整 Racket CS 9.3；使用隔离用户包环境，固定直接依赖而非完整传递依赖锁。运行：
+本章按 [Rivet 固定源码修订](https://github.com/turlamai/rivet/tree/1e36e554b64b8881483ed3e4a80405f49cae543c)（包版本 0.17，release-version 0.17.0）核对。需要 Racket CS 9.0 或更新版本，建议完整 Racket CS 9.3；使用隔离用户包环境。下面固定 Rivet 本身的源码修订，其声明的依赖仍由包管理器解析，并不构成完整的传递依赖锁定。运行：
 
 ```sh
 raco pkg install --auto --name rivet https://github.com/turlamai/rivet.git#1e36e554b64b8881483ed3e4a80405f49cae543c
@@ -25,7 +25,7 @@ raco rivet doctor
 
 Windows 需要 Visual Studio C++/Windows SDK 等工具；macOS 需要 Apple 开发工具链；Linux 需要 C++20、CMake、GTK 4.10+ 开发文件、zlib、LZ4、curses 及可嵌入的静态 Racket CS 运行时。具体版本和修复步骤以 [固定版本 Getting Started](https://github.com/turlamai/rivet/blob/1e36e554b64b8881483ed3e4a80405f49cae543c/docs/getting-started.md) 为准；Linux 发行验收以该版本的原生 Wayland 路径为准，X11/XWayland 属兼容路径。
 
-doctor 确认当前机器的工具链后运行：
+`doctor` 检查当前机器的工具链和依赖条件；通过诊断不等于已经成功构建、启动窗口或验证交互。按诊断修复缺失条件后运行：
 
 ```sh
 raco rivet dev
@@ -42,6 +42,8 @@ raco rivet dev
 | rivet-schema.json | 接口兼容性基线 |
 | rivet-acceptance.rktd | 可执行的项目验收定义 |
 | tests/smoke.rkt | 初始测试 |
+| .github/workflows/native.yml | 生成的多平台原生验收工作流 |
+| AGENTS.md | 项目编辑和验收约定 |
 | windows/ | WinUI 3 界面 |
 | macos-host/ | SwiftUI 界面 |
 | linux/ | GTK4 界面 |
@@ -66,7 +68,7 @@ raco rivet dev
 
 RPC（Remote Procedure Call）在这里表示跨界面与后端边界调用一个过程；不意味着必须经过互联网。这个操作接收一个字符串，并返回末尾带感叹号的字符串。
 
-重新运行 raco rivet dev 后，工具会生成新的类型化客户端。查看生成的 API，再按照当前平台已有的异步调用方式接入 exclaim。仅增加后端声明不会自动生成一个界面按钮。
+关闭正在运行的演示窗口，重新运行 `raco rivet dev`，工具会读取后端契约并生成新的类型化客户端。脚手架附带的生成文件在首次构建前可能只是模板，应查看实际构建后的 API，再按照当前平台已有的异步或完成回调方式接入 exclaim。仅增加后端声明不会自动生成一个界面按钮。
 
 ## 在哪里修改界面
 
@@ -76,7 +78,7 @@ Windows 从 windows/MainWindow.xaml 和 windows/MainWindow.xaml.cpp 开始；mac
 
 ## 检查与打包
 
-新增 RPC 后先确认兼容性检查的结果，再有意更新基线：
+新增 RPC 后先确认兼容性检查的结果，再有意更新基线。固定版本允许兼容的新增声明，但删除或改变既有契约可能导致兼容性检查失败；不要仅为消除失败而刷新基线：
 
 ```sh
 raco rivet schema check rivet-schema.json --json
@@ -87,7 +89,7 @@ raco rivet package
 raco rivet verify
 ```
 
-生产发布还需要平台签名、验收测试及实际目标设备验证。移动端能力与桌面工具链不应混为一谈；本章仅覆盖 Windows、macOS、Linux 桌面宿主。
+固定版本的 `package` 生成并检查开发分发产物，`verify` 可复核该产物。它们不是新增按钮业务逻辑的验收证据。脚手架的 `rivet-acceptance.rktd` 和原生 CI 可以承载项目验收，但新增操作仍需补充相应测试。生产发布还需要适用的平台签名、验收测试及实际目标设备验证。移动端能力与桌面工具链不应混为一谈；本章仅覆盖 Windows、macOS、Linux 桌面宿主。
 
 ## 动手练习
 
