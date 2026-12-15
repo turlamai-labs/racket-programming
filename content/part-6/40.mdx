@@ -2,7 +2,7 @@
 
 > Racket 默认采用严格的过程参数求值；可你想表示“所有自然数”、或跳过那段永远用不上的计算时，急就急不来了。`delay`/`force` 把计算推迟到催账那一刻，`lazy` 和流让你装下一整条无穷的链。
 
-你写过 `(map (λ (x) (* x x)) '(1 2 3))`，知道 Racket 会老老实实把每个元素算出来。但你想过没有：要表示从 1 开始的所有自然数，该用什么装？一个明明用不上的参数，凭什么非要先算它？Racket 默认严格求值——函数调用前，参数全部算完。但标准库里备着一套按需计算的工具，专治这两种拧巴。这篇讲三件事：`delay`/`force` 怎么把计算存起来，`lazy` 为什么和 `delay` 不一样，`racket/stream` 如何用有限的初始结构表示无穷序列。
+你写过 `(map (λ (x) (* x x)) '(1 2 3))`，知道 Racket 会老老实实把每个元素算出来。但你想过没有：要表示从 1 开始的所有自然数，该用什么装？一个明明用不上的参数，凭什么非要先算它？普通 Racket 过程应用采用严格求值——进入过程体之前先求值过程表达式和各实参表达式。但标准库里备着一套按需计算的工具，专治这两种拧巴。这篇讲三件事：`delay`/`force` 怎么把计算存起来，`lazy` 为什么和 `delay` 不一样，`racket/stream` 如何用有限的初始结构表示无穷序列。
 
 ## 默认的严格求值
 
@@ -18,7 +18,7 @@
 
 `twice` 只碰了 `x`，`y` 白算。可 Racket 还是先把 `(/ 1 0)` 算了，于是炸了。这就是严格求值（call-by-value）：参数在函数体跑之前全部算完，用不用得上不管。
 
-**Racket 默认是严格求值——参数在函数调用前就全部算好了。**
+**普通过程调用采用严格求值；`if`、`and`、`or` 等语法形式具有各自的求值规则。**
 
 那能不能“先用再说”？能。把“算 `y`”这件事推迟到真正要读它的那一刻。
 
@@ -59,7 +59,7 @@ p
 
 ## lazy：能串成链的 promise
 
-`delay` 够你推迟一个值。但惰性真正有用的地方是串成链——一节 promise 的 body 里又产出下一个 promise，像一条延迟求值的链表。这种场景要用 `lazy`，不是 `delay`。
+`delay` 足以把计算推迟到需要结果时，并且可以保存多个返回值。但惰性真正有用的地方是串成链——一节 promise 的 body 里又产出下一个 promise，像一条延迟求值的链表。这种场景要用 `lazy`，不是 `delay`。
 
 `lazy` 和 `delay` 长得几乎一样：
 
@@ -81,7 +81,7 @@ p
 (force (lazy inner)) ;; 42
 ```
 
-`force` 一个普通 `delay` 产生的 promise 时，如果结果又是 promise，它不会自动继续强制求值。`lazy` 则支持尾部组合，让一次 force 沿 promise 链继续计算；这不保证程序总内存恒定。
+`force` 一个普通 `delay` 产生的 promise 时，如果结果又是 promise，它不会自动继续强制求值。`lazy` 则支持尾部组合，让一次 `force` 沿 promise 链继续计算。注意它的最后一个主体表达式必须产生单个值；该值可以是一个最终返回多个值的 `delay` promise。这不保证程序总内存恒定。
 
 lazy 支持在尾位置组合 promise，避免为每层链接保留待完成的 force 控制上下文；仍需考虑计算终止及数据占用的空间。 这正是手搓惰性数据结构要用的积木。下面介绍标准库的流接口，不需要依赖其内部实现。
 
@@ -98,7 +98,7 @@ lazy 支持在尾位置组合 promise，避免为每层链接保留待完成的 
 (define nats (integers-from 1))
 ```
 
-`stream-cons` 像 `cons`，但它的第二个参数（尾巴）不会被立即求值。所以 `(integers-from 1)` 不会无限循环——它只造出第一节，把“下一节”欠着。
+`stream-cons` 像 `cons`，但默认延迟首元素表达式和剩余流表达式的求值；也可以用 `#:eager` 显式要求其中一部分立即求值。所以 `(integers-from 1)` 不会无限循环——它只造出第一节，把“下一节”欠着。
 
 要多少，取多少：
 
@@ -128,7 +128,7 @@ lazy 支持在尾位置组合 promise，避免为每层链接保留待完成的 
 ;; => '(2 4 6 8 10)
 ```
 
-`nats` 无穷，`squares` 和 `evens` 也无穷。取 5 个结果只需要计算足以产生它们的输入；过滤可能检查超过 5 个元素。`stream-map` 不会先把整条 `nats` 平方完再交给你。
+本例的 `nats`、`squares` 和 `evens` 都是无穷流；一般情况下，过滤无穷输入不一定得到无穷输出，寻找下一个匹配值甚至可能一直不能结束。取 5 个结果只需要计算足以产生它们的输入；过滤可能检查超过 5 个元素。`stream-map` 不会先把整条 `nats` 平方完再交给你。
 
 甚至可以直接 `for` 遍历一条无穷流，按需打断：
 
@@ -207,9 +207,13 @@ promise 不只有一种语义。delay/name 每次 force 都重新计算；普通
 (check-equal? (call-with-values
                (lambda () (force (delay (values 1 2)))) list)
               '(1 2))
+(check-equal? (force 7) 7)
+(check-equal? (call-with-values
+               (lambda () (force (lazy (delay (values 'a 'b))))) list)
+              '(a b))
 ```
 
-运行 raco test promise-kinds.rkt。缓存策略会影响副作用次数，不能随意替换。普通 promise 正在运行时再次 force 可能报错；跨线程等待需考虑 delay/sync 等明确的同步机制，不能把普通 delay 当成线程安全的通用任务调度器。参见 [Delayed Evaluation](https://docs.racket-lang.org/reference/Delayed_Evaluation.html)。
+运行 raco test promise-kinds.rkt，预期十项检查通过。其中最后两项验证普通值可直接传给 `force`，以及 `lazy` 可以组合最终产生多值的 `delay` promise。缓存策略会影响副作用次数，不能随意替换。普通 `delay` promise 尚在求值时再次 `force` 会抛出异常。`delay/sync` 允许另一个线程等待正在进行的求值；对它执行 `sync` 只是等待结果就绪，并不会启动计算。同一线程递归强制求值仍会报错。因此不能把 promise 当成自动并行执行的通用任务调度器。参见 [Delayed Evaluation](https://docs.racket-lang.org/reference/Delayed_Evaluation.html)。
 
 ## 一个伏笔：stream-cons 是宏
 
