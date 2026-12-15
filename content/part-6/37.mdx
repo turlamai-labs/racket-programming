@@ -1,6 +1,6 @@
 # generator——用延续造出来的迭代器
 
-> Racket 的 generator 是一个能按暂停键的函数：你每叫它一次，它吐一个值，下次从上次停下的地方接着跑。它可以通过受提示边界限制的延续实现暂停和恢复。
+> Racket 的 generator 是一个能按暂停键的函数：在主体尚未结束时，每次调用可以交出一个或多个值，下次从暂停位置接着跑。它可以通过受提示边界限制的延续实现暂停和恢复。
 
 你写过函数，知道一次调用进去、跑完、返回一个值，就结束了。你也用过 `map`、用过 `filter`，知道它们把一整列数据一口气处理完。但有一类问题这两种工具都不顺手——值不是一次到齐的，而是要一个给一个。斐波那契数有无穷个，你只想取前十个；一个大文件，你只想一行行地拿，不想整份塞进内存。怎么让一个函数“算一步、歇一下”，把控制权交还给你，下次再从原地继续？这就是 generator。
 
@@ -29,7 +29,7 @@
 
 注意末尾那个 `'done`。body 跑完时，主体的最终结果会返回给调用者，随后生成器进入 `'done` 状态。这与暂停在 yield 的 `'suspended` 状态不同。
 
-**主体结束后，后续无参数调用会继续返回最终结果。**
+**主体结束后，后续调用必须不带参数，并继续返回最终结果。**
 
 ![生成器与调用者之间的四次控制权切换及状态变化](/images/racket-generator-control-flow.svg)
 
@@ -55,7 +55,7 @@ generator 真正的威力在“无穷”上。斐波那契数列没有尽头，�
 
 **generator 把“无穷”翻译成了“你要多少有多少”。**
 
-这和惰性求值的 stream 像一对表亲。区别在于：stream 是数据结构（一个值挂着一个“算下一个”的承诺），generator 是控制流（一段会暂停的代码）。如果你的“下一个值”来自一段过程——读文件、跑模拟、解析 token——generator 写起来比 stream 直白。
+这和惰性求值的 stream 像一对表亲。区别在于：stream 提供按需访问首元素和剩余序列的接口，generator 则通过调用同一个过程推进内部控制状态。不能假定每种 stream 的实现都采用同样的延迟或缓存策略。如果你的“下一个值”来自一段过程——读文件、跑模拟、解析 token——generator 写起来比 stream 直白。
 
 ## in-generator：让生成器融进 for 循环
 
@@ -93,7 +93,7 @@ Racket 给了干净的做法：`in-generator`。它把一段带 `yield` 的 body
 
 ## yield 不光能吐，还能吃
 
-普通的 `yield` 像单向门：generator 往外吐值。但 `yield` 本身是个表达式，它求值的结果，是下一次调用 generator 时传进来的参数。
+表面上，`yield` 像一道单向门：generator 往外吐值。但它本身也是一个表达式，下一次调用时传入的实参会成为这次 `yield` 的返回值。首次调用的实参用于绑定 generator 的形参，恢复时的实参数量则须符合暂停处的值接收上下文。
 
 ```racket
 (define echo
@@ -143,17 +143,17 @@ Racket 给了干净的做法：`in-generator`。它把一段带 `yield` 的 body
 
 `yield` 干的事，是把自己的延续——“从 yield 往后那段剩余计算”——抓下来存好，然后带着值跳回调用者。下次再调用 generator，就是把存好的那个延续丢回去跑，跑到下一个 `yield` 再抓一次。
 
-那个 `yield-tag` 是一个延续提示（continuation prompt），`abort-current-continuation` 跨过提示跳回去，`call-with-composable-continuation` 抓住可复用的延续——这是理解这个实现模式所需的几个关键机制。
+这里的 `yield-tag` 是提示标签（continuation prompt tag），而非提示本身。`abort-current-continuation` 将控制转移到最近的匹配提示所关联的处理器；`call-with-composable-continuation` 则捕获提示以内的控制上下文，应用它时会扩展当前延续，而不像 `call/cc` 那样先移除一段当前延续。实际实现还需要在恢复调用时安排提示与处理器。
 
 **generator 不是语言新加的魔法，它是延续的一层包装。**
 
-延续本身是一门大功课，三言两语讲不透，这里只点破这层窗户纸：你写的每一个 `yield`，底下都是一次延续的捕获与恢复。想把这套机制彻底吃透——`call/cc`、delimited continuation、prompt——去看 延续入门，那是这一篇的姊妹篇。
+延续本身是一门大功课，三言两语讲不透，这里只点破这层窗户纸：你写的每一个 `yield`，底下都是一次延续的捕获与恢复。想把这套机制彻底吃透——`call/cc`、delimited continuation、prompt——可以回顾第 36 章。
 
 ## 从生成器到线程与通道
 
 generator 是一种“半协程”：只有调用者和它两个角色，控制权在两者间一来一回，generator 没法随便把控制权让给别的 generator。它适合按需生产和迭代；若要在多个任务之间进行调度与通信，需要额外的协调机制。
 
-一种实现相互通信的并发任务的方式是使用 Racket 的 `thread`。普通 Racket thread 由运行时调度，适合并发任务；不应把普通线程的并发等同于多个 CPU 核心上的并行。两个 thread 之间用一个同步 channel 传值，发送和接收都会等对手，就构成了两个对等协程的握手：
+一种实现相互通信的并发任务的方式是使用 Racket 的 `thread`。普通 Racket thread 由运行时调度，适合并发任务；不应把普通线程的并发等同于多个 CPU 核心上的并行。两个 thread 之间用一个同步 channel 传值，发送与接收需要配对才能完成。线程本身仍由运行时调度，而不是依赖彼此显式恢复延续：
 
 ```racket
 (define ch (make-channel))
@@ -203,8 +203,17 @@ generator 用 `yield` 暂停，thread 用 channel 阻塞；generator 是一对�
 (check-equal? (exchange 42) 42)
 (check-equal? (exchange) 'finished)
 (check-equal? (generator-state exchange) 'done)
+(check-exn exn:fail:contract? (lambda () (exchange 99)))
+
+(define multiple
+  (generator ()
+    (yield 'a 'b)
+    (values 'finished 2)))
+(check-equal? (call-with-values multiple list) '(a b))
+(check-equal? (call-with-values multiple list) '(finished 2))
+(check-equal? (call-with-values multiple list) '(finished 2))
 ```
 
-保存为 generator-test.rkt，执行 raco test generator-test.rkt，预期十二项检查通过。in-generator 检查确认 sequence 只产出 yield 的值，不包含最终返回值；最后四项验证恢复调用的参数成为暂停处 yield 的结果。若生成器持有文件或网络资源，还须另行设计提前结束时的关闭逻辑，不能假设停止调用就会立即释放资源。
+保存为 generator-test.rkt，执行 raco test generator-test.rkt，预期十六项检查通过。in-generator 检查确认 sequence 只产出 yield 的值，不包含最终返回值；exchange 检查验证恢复实参和结束后的调用约束；multiple 检查验证暂停和正常结束时都可以返回多个值，并且结束后的无参调用重复返回最终结果。若生成器持有文件或网络资源，还须另行设计提前结束时的关闭逻辑，不能假设停止调用就会立即释放资源。
 
 > 一个函数能暂停、能恢复，就不再是一次性计算。generator 把“函数调用”切成了一段段可以反复进入的代码，而这一切的底层，就是延续。
