@@ -142,7 +142,7 @@
 
 ## 读者反馈
 
-章节页有反馈入口：反馈整章或选中的原文，会打开预填的公开 GitHub Issue 草稿，不会自动提交。打开链接前和提交前都请检查内容；选中文字包含在目标 URL 中。当前阅读器不会自动打标签。也可主动选择[章节反馈表单](https://github.com/turlamai/racket-programming/issues/new?template=page-feedback.yml)，填写环境信息并使用 `book-feedback` 标签。请注明章节 URL、实际 Racket 版本、系统及架构，以及已知的书稿修订。隐私和恢复说明见[阅读指南](docs/READING.zh-CN.md)。
+章节页有反馈入口：反馈整章或选中的原文，会打开预填的公开 GitHub Issue 草稿，不会自动提交。打开链接前和提交前都请检查内容；选中文字包含在目标 URL 中。当前阅读器不会自动打标签。也可主动选择[章节反馈表单](https://github.com/turlamai-labs/racket-programming/issues/new?template=page-feedback.yml)，填写环境信息并使用 `book-feedback` 标签。请注明章节 URL、实际 Racket 版本、系统及架构，以及已知的书稿修订。隐私和恢复说明见[阅读指南](docs/READING.zh-CN.md)。
 
 ## 技术栈
 

@@ -70,13 +70,13 @@
 
 ## 路线二：Glaze，共享 Web 界面
 
-如果希望用 HTML、CSS 和 JavaScript 表达界面，同时将应用逻辑保留在 Racket 中，可以采用 [Glaze](https://github.com/turlamai/glaze)。
+如果希望用 HTML、CSS 和 JavaScript 表达界面，同时将应用逻辑保留在 Racket 中，可以采用 [Glaze](https://github.com/turlamai-labs/glaze)。
 
 Glaze 将 Web 界面嵌入桌面应用的 WebView，而不是要求用户另开浏览器。界面通过约定的 API 调用 Racket 后端。采用这一方案可以共享大部分 Web 界面代码，但各平台仍有不同的 WebView 运行环境、行为和打包要求，实际兼容性需要分别验证。
 
 ## 路线三：Rivet，平台原生界面
 
-[Rivet](https://github.com/turlamai/rivet) 采用另一种分工：Racket 负责共享业务逻辑，Windows 使用 WinUI 3，macOS 使用 SwiftUI，Linux 使用 GTK4。各平台界面通过类型化的接口调用同一个 Racket 后端。
+[Rivet](https://github.com/turlamai-labs/rivet) 采用另一种分工：Racket 负责共享业务逻辑，Windows 使用 WinUI 3，macOS 使用 SwiftUI，Linux 使用 GTK4。各平台界面通过类型化的接口调用同一个 Racket 后端。
 
 这种方式可以直接使用平台的界面能力，代价是需要维护不同平台的界面实现、工具链和验收环境。共享业务核心并不意味着各平台的交互细节或可访问性行为自动一致。
 

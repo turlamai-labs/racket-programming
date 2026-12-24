@@ -18,10 +18,10 @@ Reading the static book does not require uploading code. The feedback widget ope
 
 ## Corrections, feedback and recovery
 
-Use the page feedback entry or the [chapter feedback form](https://github.com/turlamai/racket-programming/issues/new?template=page-feedback.yml). Include the chapter URL, selected passage, Racket version, OS/architecture, minimal example and book commit if known. Avoid secrets and private project source. Keep your exercises in a separate backed-up project; browser history is not a backup. See [publication verification](CONTENT-ACCEPTANCE.md), [build guide](../pollen-pilot/README.md), and [commit history](https://github.com/turlamai/racket-programming/commits/master/) for reproducibility and recent revisions. The commit history is not proof that the newest commit is already deployed.
+Use the page feedback entry or the [chapter feedback form](https://github.com/turlamai-labs/racket-programming/issues/new?template=page-feedback.yml). Include the chapter URL, selected passage, Racket version, OS/architecture, minimal example and book commit if known. Avoid secrets and private project source. Keep your exercises in a separate backed-up project; browser history is not a backup. See [publication verification](CONTENT-ACCEPTANCE.md), [build guide](../pollen-pilot/README.md), and [commit history](https://github.com/turlamai-labs/racket-programming/commits/master/) for reproducibility and recent revisions. The commit history is not proof that the newest commit is already deployed.
 
 ## Licence and attribution
 
 Book text is CC BY-NC-SA 4.0; code examples have the additional MIT permission in LICENSE-CODE. These are different grants; the whole book is not MIT.
 
-[Issues](https://github.com/turlamai/racket-programming/issues) · [README](../README.md)
+[Issues](https://github.com/turlamai-labs/racket-programming/issues) · [README](../README.md)

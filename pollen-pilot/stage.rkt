@@ -33,7 +33,7 @@
           (stage (build-path root part file) (string-append "book/" part "/chapter/" slug)))))
 (write-chapter-index
  (hasheq 'title "Racket 编程入门" 'id "racket-programming"
-         'repository "turlamai/racket-programming" 'branch "master")
+         'repository "turlamai-labs/racket-programming" 'branch "master")
  entries)
 (for ([entry (in-list entries)])
   (define slug (hash-ref entry 'slug))

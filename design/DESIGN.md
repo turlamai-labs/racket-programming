@@ -2,7 +2,7 @@
 
 本书以正式出版质量为目标；[作者确认的出版定位与编辑纪律](../AGENTS.md) 是页面取舍的上位约束。保留当前成熟的阅读设计，不因统一而增加功能或平行目录。
 
-书站遵循 TurLamAI 家族的静读档，通用阅读器以 [Folio 的设计契约](https://github.com/turlamai/folio/blob/main/design/DESIGN.md)为准。暖纸底、亮暗主题、正文版心、代码框和阅读控件由 Folio 提供。
+书站遵循 TurLamAI 家族的静读档，通用阅读器以 [Folio 的设计契约](https://github.com/turlamai-labs/folio/blob/main/design/DESIGN.md)为准。暖纸底、亮暗主题、正文版心、代码框和阅读控件由 Folio 提供。
 
 本书首页呈现全书目录和分卷入口。分卷目录及所有旧章节路径继续可直接访问。章末保留反馈、编辑源文件、选中文段勘误和章间导航。代码示例维持源文件的缩进和换行。
 

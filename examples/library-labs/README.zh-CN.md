@@ -6,8 +6,8 @@
 
 | 库 | 源码修订 | info.rkt 中的包版本 |
 | --- | --- | --- |
-| [validate](https://github.com/turlamai/validate/tree/a7540bd6d4d631e191a1fa6e502b87e94f2a8d0f) | a7540bd6d4d631e191a1fa6e502b87e94f2a8d0f | 0.1 |
-| [crc](https://github.com/turlamai/crc/tree/56818469b7e41625b41f1c81369e502e12ac9a0f) | 56818469b7e41625b41f1c81369e502e12ac9a0f | 0.2 |
+| [validate](https://github.com/turlamai-labs/validate/tree/a7540bd6d4d631e191a1fa6e502b87e94f2a8d0f) | a7540bd6d4d631e191a1fa6e502b87e94f2a8d0f | 0.1 |
+| [crc](https://github.com/turlamai-labs/crc/tree/56818469b7e41625b41f1c81369e502e12ac9a0f) | 56818469b7e41625b41f1c81369e502e12ac9a0f | 0.2 |
 
 两个上游均为 MIT 许可证；核对时均无 GitHub Release，包版本字段不等于发行标签。实验固定源码 commit，而非浮动包目录版本。在本书仓库根目录执行：
 
