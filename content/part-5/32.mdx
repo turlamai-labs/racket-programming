@@ -12,10 +12,10 @@ Glaze 用共享的 HTML/CSS/JavaScript 界面在 WebView 中渲染。Rivet 采�
 
 ## 安装与运行
 
-本章按 [Rivet 固定源码修订](https://github.com/turlamai/rivet/tree/1e36e554b64b8881483ed3e4a80405f49cae543c)（包版本 0.17，release-version 0.17.0）核对。需要 Racket CS 9.0 或更新版本，建议完整 Racket CS 9.3；使用隔离用户包环境。下面固定 Rivet 本身的源码修订，其声明的依赖仍由包管理器解析，并不构成完整的传递依赖锁定。运行：
+本章按 [Rivet 固定源码修订](https://github.com/turlamai-labs/rivet/tree/1e36e554b64b8881483ed3e4a80405f49cae543c)（包版本 0.17，release-version 0.17.0）核对。需要 Racket CS 9.0 或更新版本，建议完整 Racket CS 9.3；使用隔离用户包环境。下面固定 Rivet 本身的源码修订，其声明的依赖仍由包管理器解析，并不构成完整的传递依赖锁定。运行：
 
 ```sh
-raco pkg install --auto --name rivet https://github.com/turlamai/rivet.git#1e36e554b64b8881483ed3e4a80405f49cae543c
+raco pkg install --auto --name rivet https://github.com/turlamai-labs/rivet.git#1e36e554b64b8881483ed3e4a80405f49cae543c
 raco rivet help
 raco rivet new hello-rivet
 cd hello-rivet
@@ -23,7 +23,7 @@ raco rivet inspect --json
 raco rivet doctor
 ```
 
-Windows 需要 Visual Studio C++/Windows SDK 等工具；macOS 需要 Apple 开发工具链；Linux 需要 C++20、CMake、GTK 4.10+ 开发文件、zlib、LZ4、curses 及可嵌入的静态 Racket CS 运行时。具体版本和修复步骤以 [固定版本 Getting Started](https://github.com/turlamai/rivet/blob/1e36e554b64b8881483ed3e4a80405f49cae543c/docs/getting-started.md) 为准；Linux 发行验收以该版本的原生 Wayland 路径为准，X11/XWayland 属兼容路径。
+Windows 需要 Visual Studio C++/Windows SDK 等工具；macOS 需要 Apple 开发工具链；Linux 需要 C++20、CMake、GTK 4.10+ 开发文件、zlib、LZ4、curses 及可嵌入的静态 Racket CS 运行时。具体版本和修复步骤以 [固定版本 Getting Started](https://github.com/turlamai-labs/rivet/blob/1e36e554b64b8881483ed3e4a80405f49cae543c/docs/getting-started.md) 为准；Linux 发行验收以该版本的原生 Wayland 路径为准，X11/XWayland 属兼容路径。
 
 `doctor` 检查当前机器的工具链和依赖条件；通过诊断不等于已经成功构建、启动窗口或验证交互。按诊断修复缺失条件后运行：
 

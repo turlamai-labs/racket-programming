@@ -144,7 +144,7 @@ GUI 的界面是一堆“东西”：窗口、文字、按钮，各有各的样�
 
 ## 选修实践：任务管理器的真实窗口
 
-第 59 章的 [Taskbook 配套工程](https://github.com/turlamai/racket-programming/tree/master/examples/taskbook) 提供 desktop.rkt。它与前面计数器使用同样的 frame%、text-field%、button%、list-box% 和回调，但不把数据库逻辑放进控件。
+第 59 章的 [Taskbook 配套工程](https://github.com/turlamai-labs/racket-programming/tree/master/examples/taskbook) 提供 desktop.rkt。它与前面计数器使用同样的 frame%、text-field%、button%、list-box% 和回调，但不把数据库逻辑放进控件。
 
 先按配套 README 初始化一个独立练习数据库，然后在图形会话中运行 racket desktop.rkt practice.sqlite。输入标题并添加，选择任务，再点击完成或重新打开。界面根据选中任务的状态启用对应按钮。失败时保留上次成功读取的列表，显示错误而不假装已经保存。
 

@@ -4,7 +4,7 @@
 
 Taskly 是一个本地优先的任务管理应用。添加任务、完成任务、设置日期和保存数据都是容易理解的需求。它的工程实现则涉及共享 Racket 核心、桌面窗口、CLI、接口契约和跨平台分发。
 
-本章依据 [Taskly 固定源码修订](https://github.com/turlamai/taskly/tree/aff041fe905ed8e7eb99f2acb442e95522e08e2c) 编写。项目持续演进，后续架构迁移不应追溯性地视为本章已经使用的新接口。项目采用 BUSL-1.1 源码可见许可证，不能将源码可见等同于当前版本采用 MIT 条款；复制、修改或部署前应阅读对应版本的 LICENSE。它目前是开发预览，移动端、独立打包 CLI 和操作系统提醒交付仍有缺口。
+本章依据 [Taskly 固定源码修订](https://github.com/turlamai-labs/taskly/tree/aff041fe905ed8e7eb99f2acb442e95522e08e2c) 编写。项目持续演进，后续架构迁移不应追溯性地视为本章已经使用的新接口。项目采用 BUSL-1.1 源码可见许可证，不能将源码可见等同于当前版本采用 MIT 条款；复制、修改或部署前应阅读对应版本的 LICENSE。它目前是开发预览，移动端、独立打包 CLI 和操作系统提醒交付仍有缺口。
 
 建议先运行第 59 章的独立 Taskbook 教学工程，再来阅读 Taskly。前者只有几个文件，用来掌握业务、存储、入口和测试的边界；后者是独立发展的真实产品，拥有不同的数据格式与许可证，不要混用数据库。
 
@@ -59,10 +59,10 @@ model.rkt 使用 Racket 的 struct 定义任务记录，包括标识、所属列
 安装 Racket CS 9.3 或更新的适用版本与 Git。打开终端：
 
 ```sh
-git clone https://github.com/turlamai/taskly.git
+git clone https://github.com/turlamai-labs/taskly.git
 cd taskly
 git checkout --detach aff041fe905ed8e7eb99f2acb442e95522e08e2c
-raco pkg install --auto --no-docs https://github.com/turlamai/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3
+raco pkg install --auto --no-docs https://github.com/turlamai-labs/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3
 raco test racket/tests/core-test.rkt
 ```
 
@@ -97,7 +97,7 @@ racket racket/taskly/cli.rkt --help
 除了 Racket，还需要 Node 22、pnpm 以及本机 Glaze 所需的 WebView 依赖。在完成前面的 Rivet 安装后，使用该修订 CI 中的 GLAZE_PIN，再按 README 在源码目录执行（以下为 Unix shell 写法）：
 
 ```sh
-raco pkg install --auto --no-docs https://github.com/turlamai/glaze.git#f50e9fc133b1c4e08b56e5f9661e7d6672dbcfa6
+raco pkg install --auto --no-docs https://github.com/turlamai-labs/glaze.git#f50e9fc133b1c4e08b56e5f9661e7d6672dbcfa6
 pnpm install
 pnpm check
 pnpm build

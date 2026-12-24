@@ -22,7 +22,7 @@ folio_sha=a8f2f6ec3ac02125bc986053fb3a5be9de05278a
 printf 'Book commit: %s\nFolio commit: %s\n' "$book_sha" "$folio_sha"
 mkdir "$scratch/book"
 git -C "$root" archive "$book_sha" | tar -xf - -C "$scratch/book"
-git clone --quiet https://github.com/turlamai/folio.git "$scratch/folio"
+git clone --quiet https://github.com/turlamai-labs/folio.git "$scratch/folio"
 git -C "$scratch/folio" checkout --quiet --detach "$folio_sha"
 export PLTUSERHOME="$scratch/plt"
 "$scratch/folio/scripts/install"

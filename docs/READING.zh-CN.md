@@ -18,10 +18,10 @@
 
 ## 更正、反馈与恢复
 
-使用页面反馈入口或[章节反馈表单](https://github.com/turlamai/racket-programming/issues/new?template=page-feedback.yml)，注明章节 URL、相关段落、Racket 版本、系统与架构、最小例子和已知的书稿 commit。不要提交秘密或私有项目源码。练习保存在单独备份的工程中，浏览记录不是备份。复现构建及最近修订见[出版验收](CONTENT-ACCEPTANCE.md)、[构建指南](../pollen-pilot/README.md)与[提交历史](https://github.com/turlamai/racket-programming/commits/master/)；提交历史不代表最新 commit 已经上线。
+使用页面反馈入口或[章节反馈表单](https://github.com/turlamai-labs/racket-programming/issues/new?template=page-feedback.yml)，注明章节 URL、相关段落、Racket 版本、系统与架构、最小例子和已知的书稿 commit。不要提交秘密或私有项目源码。练习保存在单独备份的工程中，浏览记录不是备份。复现构建及最近修订见[出版验收](CONTENT-ACCEPTANCE.md)、[构建指南](../pollen-pilot/README.md)与[提交历史](https://github.com/turlamai-labs/racket-programming/commits/master/)；提交历史不代表最新 commit 已经上线。
 
 ## 许可与来源
 
 书籍正文为 CC BY-NC-SA 4.0；代码示例额外按 LICENSE-CODE 中的 MIT 授权。两种授权不同，不能把整本书称为 MIT。
 
-[Issues](https://github.com/turlamai/racket-programming/issues) · [README](../README.zh-CN.md)
+[Issues](https://github.com/turlamai-labs/racket-programming/issues) · [README](../README.zh-CN.md)
