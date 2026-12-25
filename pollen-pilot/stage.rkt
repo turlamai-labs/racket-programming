@@ -2,7 +2,6 @@
 (require racket/file racket/path racket/list racket/string folio/publication "book-directory.rkt")
 (define pilot (publication-root))
 (define root "content")
-(define legacy-headings (call-with-input-file "pollen-pilot/legacy-headings.rktd" read))
 ;; Adapt known MDX constructs that the Pollen Markdown parser handles differently.
 ;; The original source and search index remain untouched.
 (define (publication-text text relative)
@@ -35,18 +34,9 @@
  (hasheq 'title "Racket 编程入门" 'id "racket-programming"
          'repository "turlamai-labs/racket-programming" 'branch "master")
  entries)
-(for ([entry (in-list entries)])
-  (define slug (hash-ref entry 'slug))
-  (define prefix (apply string-append (make-list (length (string-split slug "/")) "../")))
-  (define template (chapter-template "Racket 编程入门 · 吉人" prefix slug #:icon "/icon.svg"))
-  (define anchors
-    (apply string-append
-           (for/list ([id (in-list (hash-ref legacy-headings slug '()))])
-             (format "<span id=\"~a\" aria-hidden=\"true\" style=\"display:block\"></span>\n"
-                     (html-escape id)))))
-  (display-to-file (string-replace template "◊(->html doc)"
-                                   (string-append anchors "◊(->html doc)"))
-                   (build-path pilot slug "template.html")))
+;; Folio writes one reader template per chapter directory; the manifest names
+;; the legacy heading anchors that Folio adds to the rendered pages.
+(write-chapter-templates! entries "Racket 编程入门 · 吉人" #:icon "/icon.svg")
 (call-with-output-file (build-path pilot "index.html")
   (lambda (out)
     (display "<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"/icon.svg\" type=\"image/svg+xml\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Racket 编程入门 · 吉人</title><link rel=\"stylesheet\" href=\"style.css\"></head><body><main><h1>Racket 编程入门</h1><p>从零基础到独立开发应用</p><p>吉人 著</p><p>从计算的基本思想出发，学习如何使用 Racket 设计程序、理解编程语言，并开发实际应用。</p><h2>目录</h2><label for=\"book-search\">搜索全书</label><input id=\"book-search\" type=\"search\"><p id=\"book-count\" role=\"status\"></p>" out)

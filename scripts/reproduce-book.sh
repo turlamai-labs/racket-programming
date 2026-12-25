@@ -25,7 +25,7 @@ git -C "$root" archive "$book_sha" | tar -xf - -C "$scratch/book"
 git clone --quiet https://github.com/turlamai-labs/folio.git "$scratch/folio"
 git -C "$scratch/folio" checkout --quiet --detach "$folio_sha"
 export PLTUSERHOME="$scratch/plt"
-"$scratch/folio/scripts/install"
+racket "$scratch/folio/scripts/install.rkt"
 cd "$scratch/book"
 bash scripts/check-book
 raco folio --output "$scratch/site-a" build

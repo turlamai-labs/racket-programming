@@ -1,6 +1,7 @@
 #hash((stage . "pollen-pilot/stage.rkt")
       (verify . "pollen-pilot/verify.rkt")
       (chapter-link . #px"^/book/")
+      (anchors . "pollen-pilot/legacy-headings.rktd")
       (files . (("public/CNAME" "CNAME")
                 ("public/robots.txt" "robots.txt")
                 ("public/icon.svg" "icon.svg")

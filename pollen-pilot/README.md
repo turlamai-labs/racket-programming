@@ -7,7 +7,7 @@ is pinned in [CI](../.github/workflows/verify.yml).
 git clone https://github.com/turlamai-labs/folio.git /tmp/racket-programming-folio
 git -C /tmp/racket-programming-folio checkout --detach a8f2f6ec3ac02125bc986053fb3a5be9de05278a
 export PLTUSERHOME=$(mktemp -d)
-/tmp/racket-programming-folio/scripts/install
+racket /tmp/racket-programming-folio/scripts/install.rkt
 raco folio build
 raco folio check
 python3 -m http.server 8765 --directory dist
@@ -15,7 +15,7 @@ python3 -m http.server 8765 --directory dist
 
 ## External-link inventory
 
-After building, `python3 scripts/external_links.py dist > external-links.json` records external anchors and their referring pages without network access. The publication workflow uploads this separate report. To probe a reviewed HTTPS host manually, add `--check-host docs.racket-lang.org`; see [content acceptance](../docs/CONTENT-ACCEPTANCE.md) for limits. Do not write the report inside dist or treat third-party failures as automatic publication blockers.
+After building, `raco folio --output dist --destination external-links.json links` records external anchors and their referring pages without network access. The publication workflow uploads this separate report. To probe a reviewed HTTPS host manually, add `--check-host docs.racket-lang.org`; see [content acceptance](../docs/CONTENT-ACCEPTANCE.md) for limits. Do not write the report inside dist or treat third-party failures as automatic publication blockers.
 
 ## Isolated reproduction from a commit
 
