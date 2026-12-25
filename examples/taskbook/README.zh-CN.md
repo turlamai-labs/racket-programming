@@ -43,7 +43,7 @@ curl -H "Authorization: Bearer $TASKBOOK_TOKEN" -H "Content-Type: application/js
 curl -H "Authorization: Bearer $TASKBOOK_TOKEN" -H "Content-Type: application/json" -d '{"done":true}' http://127.0.0.1:8766/tasks/1/completion
 ```
 
-GET /tasks 返回快照；POST /tasks 新增任务（201）；POST /tasks/ID/completion 修改完成状态（200）。最后一条命令请使用实际存在的编号。错误使用 JSON 和 400/401/404/405/413/415/500 状态码。通过其他 CLI 进程写入前先停止服务。令牌只是本地教学防护，不是生产认证；未启用 CORS。解析长度限制发生在服务器接收请求体之后，不是传输层防护。不要开放端口、建立公网隧道或公开部署。本例使用 Racket 自带 Web Server，不依赖 Loom。`raco test api-test.rkt` 检查模拟请求/响应对象及 CLI 共用 SQLite 行为，另运行 `node http-smoke.mjs`（Node.js 22、本机 8766 端口空闲），启动真实服务和临时 SQLite 数据库，检查 HTTP 状态码、响应头、JSON、拒绝写入、停止服务后 CLI 写入以及重启持久化。使用独立测试令牌，并清理自身进程和文件。不覆盖浏览器、原生界面或生产安全。
+GET /tasks 返回快照；POST /tasks 新增任务（201）；POST /tasks/ID/completion 修改完成状态（200）。最后一条命令请使用实际存在的编号。错误使用 JSON 和 400/401/404/405/413/415/500 状态码。通过其他 CLI 进程写入前先停止服务。令牌只是本地教学防护，不是生产认证；未启用 CORS。解析长度限制发生在服务器接收请求体之后，不是传输层防护。不要开放端口、建立公网隧道或公开部署。本例使用 Racket 自带 Web Server，不依赖 Loom。`raco test api-test.rkt` 检查模拟请求/响应对象及 CLI 共用 SQLite 行为，另运行 `racket http-smoke.rkt`（本机 8766 端口空闲），启动真实服务和临时 SQLite 数据库，检查 HTTP 状态码、响应头、JSON、拒绝写入、停止服务后 CLI 写入以及重启持久化。使用独立测试令牌，并清理自身进程和文件。不覆盖浏览器、原生界面或生产安全。
 
 ## 选修：原生桌面窗口
 
