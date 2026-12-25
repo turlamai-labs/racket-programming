@@ -18,7 +18,7 @@ fi
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 book_sha=$(git -C "$root" rev-parse HEAD)
-folio_sha=a8f2f6ec3ac02125bc986053fb3a5be9de05278a
+folio_sha=b4a1e6b612c9b0f3ce8017f2e8d9ff7a08b68086
 printf 'Book commit: %s\nFolio commit: %s\n' "$book_sha" "$folio_sha"
 mkdir "$scratch/book"
 git -C "$root" archive "$book_sha" | tar -xf - -C "$scratch/book"

@@ -5,7 +5,7 @@ is pinned in [CI](../.github/workflows/verify.yml).
 
 ```sh
 git clone https://github.com/turlamai-labs/folio.git /tmp/racket-programming-folio
-git -C /tmp/racket-programming-folio checkout --detach a8f2f6ec3ac02125bc986053fb3a5be9de05278a
+git -C /tmp/racket-programming-folio checkout --detach b4a1e6b612c9b0f3ce8017f2e8d9ff7a08b68086
 export PLTUSERHOME=$(mktemp -d)
 racket /tmp/racket-programming-folio/scripts/install.rkt
 raco folio build
