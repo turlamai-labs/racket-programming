@@ -3,6 +3,7 @@ name: Verify and publish the book
 on:
   pull_request:
   push:
+    paths-ignore: [".github/workflows/**"]
     branches: [master]
   workflow_dispatch:
 
