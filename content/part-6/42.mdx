@@ -23,7 +23,7 @@
    (displayln 'body) ...))
 ```
 
-这个宏改变模块主体的行为：每个顶层形式都作为数据打印，而不是按普通 Racket 表达式执行。宏模板中的 displayln 与 #%module-begin 使用定义处的绑定。
+这个宏改变模块主体的行为：每个顶层形式被放入 `quote`，在运行模块时作为数据打印，而不是按普通 Racket 表达式执行。它没有导出普通 Racket 的全部语法；本例只需要导出模块体的隐式入口 `#%module-begin`。宏模板中的 displayln 与 #%module-begin 使用定义处的绑定。
 
 在同一目录创建 demo.rkt：
 
@@ -62,13 +62,13 @@ reader.rkt 写成：
 hello
 ```
 
-这里 hello 指向集合 hello 的 main.rkt。进入 hello 的父目录执行（目录名 hello 同时作为集合与默认包名；请避免与已安装包冲突）：
+这里的 `hello` 是模块语言的模块路径，指向集合 `hello` 的 `main.rkt`；`#lang hello` 则让读取系统找到相应的语言 Reader。本例用 `syntax/module-reader` 复用标准读取规则，并指定自己定义的模块语言。进入 hello 的父目录执行（目录名 hello 同时作为集合与默认包名；请避免与已安装包冲突）：
 
 ```sh
 raco pkg install --auto --link ./hello
 ```
 
-建议在隔离的 PLTUSERHOME 中完成本章包链接练习。集合名没有冲突、安装成功后，可以在其他目录创建 demo.rkt：
+建议在隔离的 `PLTUSERHOME` 中完成本章包链接练习。例如在 POSIX shell 中先执行 `export PLTUSERHOME="$(mktemp -d)"`；Windows PowerShell 中可设置 `$env:PLTUSERHOME = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())` 并创建该目录。后续的安装、运行和移除操作应使用同一隔离环境；链接安装直接引用源码目录，并非复制出一份独立源码。集合名没有冲突、安装成功后，可以在其他目录创建 demo.rkt：
 
 ```racket
 #lang hello
@@ -107,7 +107,7 @@ literal/
   (syntax->datum (literal-read-syntax #f in)))
 ```
 
-port->string 读取输入端口的全部剩余内容，不只读取一行。datum->syntax 构造模块语法对象，模块语言为 racket/base。用户的文本作为字符串嵌入 display 的参数，不作为 Racket 程序执行。
+`port->string` 读取输入端口的全部剩余内容，不只读取一行。`datum->syntax` 构造模块语法对象，模块语言为 `racket/base`。Reader 返回的是模块形式，而不是直接执行其中的 `display`；用户文本作为字符串嵌入生成的模块，在运行该模块时显示，不作为 Racket 程序执行。
 
 从 literal 的父目录执行 raco pkg install --auto --link ./literal。另建文件：
 
@@ -119,7 +119,7 @@ port->string 读取输入端口的全部剩余内容，不只读取一行。datu
 
 用 racket 运行该文件，预期打印 Reader 收到的剩余文本。语言声明后的换行是否包含在剩余文本中取决于读取入口；本例不承诺复现整个文件的原始字节。
 
-literal-read-syntax 的 src 参数是源名称，本例没有把它附加到生成的语法对象，因此错误定位有限。这只是教学 Reader：没有精确的源位置映射、编辑器语言信息或输入长度限制。真正的语言还需要错误诊断、资源限制和测试。Reader 自身是在读取/展开阶段运行的 Racket 程序；只安装和加载可信的语言实现，不要把 #lang 文件当成无需执行代码的安全数据格式。
+literal-read-syntax 的 src 参数是源名称，本例没有把它附加到生成的语法对象，因此错误定位有限。这只是教学 Reader：没有精确的源位置映射、编辑器语言信息或输入长度限制。真正的语言还需要错误诊断、资源限制和测试；例如这里一次读取全部文本，没有限制输入体积。Reader 自身是在读取阶段运行的 Racket 程序，加载它可能执行代码，后续展开也可能运行宏转换器。只安装和加载可信的语言实现，不要把 `#lang` 文件当成无需执行代码的安全数据格式。
 
 ## 回顾三个阶段
 
@@ -145,6 +145,6 @@ Reader 将源文本转换成模块语法对象。Expander 在模块语言提供�
 
 验证方式：新建 #lang literal 文件，在后续行写入中文文本和 `(+ 1 2)`，运行后确认该表达式作为原样文本输出，而不是求值为 3。练习结束后，可通过 `raco pkg remove literal` 移除本次链接的包（确认没有其他同名项目）。
 
-本章没有实现完整语言工具链；下一步可参考 Racket Guide 的 Creating Languages 章节，为 reader 增加源位置和编辑器支持。
+本章没有实现完整语言工具链；下一步可参考 Racket Guide 的 Creating Languages 章节，为 Reader 增加源位置、可选的语言信息接口（`get-info`）和编辑器支持。
 
 下一卷学习工程工具链、数据库、Web 和应用发布。
