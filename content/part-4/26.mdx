@@ -193,7 +193,7 @@ JSON 可以在不同语言之间交换数据，但它不知道 Racket 的 task �
 
 前面的 jsexpr->task 手写了数据校验。几个字段时很清楚，但当 JSON 对象层层嵌套、需要一次返回多条错误时，可以考虑把约束声明为 Schema。Schema 是运行时的数据约定，不是 Typed Racket 的静态类型声明。
 
-本书 [Validate 配套实验](https://github.com/turlamai/racket-programming/tree/master/examples/library-labs) 使用 validate 固定源码修订 a7540bd6d4d631e191a1fa6e502b87e94f2a8d0f，先通过 JSON 解码获得 Racket 数据，再用 object、field、int-schema、string-schema、boolean-schema 等描述结构。parse-safe 返回 ok 或 err，后者包含从根到错误字段的路径。
+本书 [Validate 配套实验](https://github.com/turlamai-labs/racket-programming/tree/master/examples/library-labs) 使用 validate 固定源码修订 a7540bd6d4d631e191a1fa6e502b87e94f2a8d0f，先通过 JSON 解码获得 Racket 数据，再用 object、field、int-schema、string-schema、boolean-schema 等描述结构。parse-safe 返回 ok 或 err，后者包含从根到错误字段的路径。
 
 例如第二条任务的 id 为 0、title 为纯空白、done 为字符串 "false"，错误路径分别为 (tasks 1 id)、(tasks 1 title)、(tasks 1 done)。列表下标从 0 开始，所以 1 表示第二条。JSON false 和字段缺失并不相同，实验分别验证了它们。
 

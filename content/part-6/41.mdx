@@ -295,7 +295,7 @@ DSL 不是越多越好。判断标准很简单：重复出现的领域规则值�
 
 前面的 DSL 将特定领域的规则写成数据与函数。你正在阅读的书同样采用这类方法，只不过领域变成了技术出版。Pollen 是 Racket 上的出版系统，Folio 在其上组织章节、静态网页、搜索索引与阅读体验。本书原始内容仍为 MDX 文件，不是把所有段落都重写成宏。
 
-可以从 [本书出版适配器](https://github.com/turlamai/racket-programming/tree/master/pollen-pilot) 入手。根目录 folio.rktd 是 Racket 可读取的配置数据，指定 stage、verify 与公开资源。stage.rkt 遍历卷与章，将稿件转换为 Pollen 源文件，调用 write-chapter-index 建立索引；verify.rkt 定义本书自己的路线、sitemap 与旧标题片段验收。Folio 则负责渲染与通用阅读器。理解这一职责划分，比背诵框架函数名更重要。
+可以从 [本书出版适配器](https://github.com/turlamai-labs/racket-programming/tree/master/pollen-pilot) 入手。根目录 folio.rktd 是 Racket 可读取的配置数据，指定 stage、verify 与公开资源。stage.rkt 遍历卷与章，将稿件转换为 Pollen 源文件，调用 write-chapter-index 建立索引；verify.rkt 定义本书自己的路线、sitemap 与旧标题片段验收。Folio 则负责渲染与通用阅读器。理解这一职责划分，比背诵框架函数名更重要。
 
 一个文档 DSL 可以有两种不同的作用：表达章节等领域结构，或通过语言机制把结构转换成目标格式。前者可以只是数据，不一定需要宏；后者可以是普通函数、解释器或专用语言。不要把所有配置文件都称为可执行语言。
 

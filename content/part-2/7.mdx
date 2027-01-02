@@ -307,7 +307,7 @@ CRC（循环冗余校验）可以用移位和异或表达模 2 多项式运算�
 
 保存为 crc8-demo.rkt，执行 raco test crc8-demo.rkt。这里只实现一个明确参数的算法，不是所有 CRC-8 都使用这组参数。标准检查串用于验证算法参数及实现，不代表实际协议的数据覆盖范围。
 
-进一步阅读本书的 [CRC 配套实验](https://github.com/turlamai/racket-programming/tree/master/examples/library-labs)。它固定使用 crc 源码修订 56818469b7e41625b41f1c81369e502e12ac9a0f，比较自写参考算法、库的通用计算与逐位实现，并验证 CRC-32 分块输入、Port 输入的结果。先掌握原理，再使用库，不必自己维护整套参数表。
+进一步阅读本书的 [CRC 配套实验](https://github.com/turlamai-labs/racket-programming/tree/master/examples/library-labs)。它固定使用 crc 源码修订 56818469b7e41625b41f1c81369e502e12ac9a0f，比较自写参考算法、库的通用计算与逐位实现，并验证 CRC-32 分块输入、Port 输入的结果。先掌握原理，再使用库，不必自己维护整套参数表。
 
 CRC 不是加密、签名或消息认证，不能防止故意篡改。汽车协议还需要明确位序、字段覆盖及其他规则，不应仅凭通用 CRC 检查值声称协议合规。参见 [RevEng CRC catalogue](https://reveng.sourceforge.io/crc-catalogue/)。
 

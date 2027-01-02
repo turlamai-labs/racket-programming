@@ -6,8 +6,8 @@ These original MIT-licensed teaching programs connect chapters 7 and 26 with two
 
 | Library | Source revision | Package version in info.rkt |
 | --- | --- | --- |
-| [validate](https://github.com/turlamai/validate/tree/a7540bd6d4d631e191a1fa6e502b87e94f2a8d0f) | a7540bd6d4d631e191a1fa6e502b87e94f2a8d0f | 0.1 |
-| [crc](https://github.com/turlamai/crc/tree/56818469b7e41625b41f1c81369e502e12ac9a0f) | 56818469b7e41625b41f1c81369e502e12ac9a0f | 0.2 |
+| [validate](https://github.com/turlamai-labs/validate/tree/a7540bd6d4d631e191a1fa6e502b87e94f2a8d0f) | a7540bd6d4d631e191a1fa6e502b87e94f2a8d0f | 0.1 |
+| [crc](https://github.com/turlamai-labs/crc/tree/56818469b7e41625b41f1c81369e502e12ac9a0f) | 56818469b7e41625b41f1c81369e502e12ac9a0f | 0.2 |
 
 Both upstream packages use MIT. Neither had a GitHub Release when this revision was inspected; the version fields are not release tags. The exact source commits are pinned, not the moving package catalog. From the book root run:
 

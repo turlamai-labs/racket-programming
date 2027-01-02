@@ -14,11 +14,11 @@ Racket 在这个例子里负责生成问候语。界面将用户输入交给 Rac
 
 ## 安装与创建项目
 
-本章按 [Glaze 固定源码修订](https://github.com/turlamai/glaze/tree/47bd2f09f5e21a1e9cfb34572f4d897f5a142944)（info.rkt 包版本 0.20，release-version 0.20.0）核对。建议使用完整 Racket CS 9.3，并在新的 Racket 用户包环境中练习。下面固定 Glaze 本身的源码版本；Glaze 声明的其他依赖仍由包管理器解析，这并不构成完整依赖锁定。若使用其他版本，先读对应入门文档，勿混用两套 API。
+本章按 [Glaze 固定源码修订](https://github.com/turlamai-labs/glaze/tree/47bd2f09f5e21a1e9cfb34572f4d897f5a142944)（info.rkt 包版本 0.20，release-version 0.20.0）核对。建议使用完整 Racket CS 9.3，并在新的 Racket 用户包环境中练习。下面固定 Glaze 本身的源码版本；Glaze 声明的其他依赖仍由包管理器解析，这并不构成完整依赖锁定。若使用其他版本，先读对应入门文档，勿混用两套 API。
 
 ```sh
 racket --version
-raco pkg install --auto --name glaze https://github.com/turlamai/glaze.git#47bd2f09f5e21a1e9cfb34572f4d897f5a142944
+raco pkg install --auto --name glaze https://github.com/turlamai-labs/glaze.git#47bd2f09f5e21a1e9cfb34572f4d897f5a142944
 raco glaze help
 raco glaze init myapp
 cd myapp
@@ -26,7 +26,7 @@ raco glaze inspect --json
 raco glaze doctor --json
 ```
 
-Windows 需要 WebView2 Runtime；macOS 使用 WKWebView，需要图形会话；Linux 需要 GTK 3、WebKitGTK 和图形会话。doctor 用于检查依赖，不等于已经验证窗口可用。具体平台要求以 [Glaze 官方入门指南](https://github.com/turlamai/glaze/blob/47bd2f09f5e21a1e9cfb34572f4d897f5a142944/docs/getting-started.md) 为准；当前安装诊断可输出机器可读结果；inspect 用于查看项目入口、契约和验证边界。不要把缺失原生运行时的错误用外部浏览器替代。
+Windows 需要 WebView2 Runtime；macOS 使用 WKWebView，需要图形会话；Linux 需要 GTK 3、WebKitGTK 和图形会话。doctor 用于检查依赖，不等于已经验证窗口可用。具体平台要求以 [Glaze 官方入门指南](https://github.com/turlamai-labs/glaze/blob/47bd2f09f5e21a1e9cfb34572f4d897f5a142944/docs/getting-started.md) 为准；当前安装诊断可输出机器可读结果；inspect 用于查看项目入口、契约和验证边界。不要把缺失原生运行时的错误用外部浏览器替代。
 
 初次创建后先认识这些文件：
 

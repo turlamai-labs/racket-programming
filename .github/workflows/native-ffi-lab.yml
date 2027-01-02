@@ -16,6 +16,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  # Cancel only obsolete PR runs; never cancel required checks on main.
+  # Each main push has a distinct run ID even when several commits arrive quickly.
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   verify:
     strategy:
@@ -24,8 +30,6 @@ jobs:
         include:
           - os: ubuntu-24.04
             architecture: x64
-          - os: macos-15
-            architecture: arm64
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

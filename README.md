@@ -128,7 +128,7 @@ Embedding Racket, compiling Racket from source, language implementation, standar
 
 ## Reader Feedback
 
-Chapter pages have a feedback box: a chapter or selected passage opens a prefilled public GitHub issue draft, not an automatically submitted report. Review the text before opening the link and before submitting; the selection is included in the destination URL. The current reader does not automatically apply a label. Alternatively, choose the [chapter feedback form](https://github.com/turlamai/racket-programming/issues/new?template=page-feedback.yml), which requests the environment and applies `book-feedback`. Include the chapter URL, actual Racket version, OS/architecture and book revision if known. See [reader guidance](docs/READING.md) for privacy and recovery.
+Chapter pages have a feedback box: a chapter or selected passage opens a prefilled public GitHub issue draft, not an automatically submitted report. Review the text before opening the link and before submitting; the selection is included in the destination URL. The current reader does not automatically apply a label. Alternatively, choose the [chapter feedback form](https://github.com/turlamai-labs/racket-programming/issues/new?template=page-feedback.yml), which requests the environment and applies `book-feedback`. Include the chapter URL, actual Racket version, OS/architecture and book revision if known. See [reader guidance](docs/READING.md) for privacy and recovery.
 
 ## Tech Stack
 

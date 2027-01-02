@@ -215,7 +215,7 @@ Positive-Integer 可以约束编号为正整数，String 却不要求标题非�
 
 前面的 contract-out 保护 Racket 模块，Typed Racket 在静态阶段检查表达式。但是当业务核心与不同平台的应用入口交互时，还需要说清楚双方能交换什么值、命令输入输出是什么、失败如何表达，以及新旧版本如何兼容。
 
-[Keel](https://github.com/turlamai/keel/tree/9020441f3322d31165e4b85b54c31844f8dd3f1b) 是独立于界面与传输的应用契约库。本书的 [契约实验](https://github.com/turlamai/racket-programming/tree/master/examples/contract-lab) 固定使用该源码修订。它将字符串、有限浮点数、Int64、字节、列表、不可变字符串键 Map 与结构化错误等值编码为规范化字节。相同键值以不同顺序构造的 Map 应得到相同编码；解码器也拒绝非法标签、非规范内容或多余字节。这不是加密或签名，也不是 HTTP/RPC 的帧格式。
+[Keel](https://github.com/turlamai-labs/keel/tree/9020441f3322d31165e4b85b54c31844f8dd3f1b) 是独立于界面与传输的应用契约库。本书的 [契约实验](https://github.com/turlamai-labs/racket-programming/tree/master/examples/contract-lab) 固定使用该源码修订。它将字符串、有限浮点数、Int64、字节、列表、不可变字符串键 Map 与结构化错误等值编码为规范化字节。相同键值以不同顺序构造的 Map 应得到相同编码；解码器也拒绝非法标签、非规范内容或多余字节。这不是加密或签名，也不是 HTTP/RPC 的帧格式。
 
 例如 42 的 Int64 编码是一个类型标签 03，加上 8 字节的小端有符号整数。固定向量比仅做 encode/decode 往返更有价值：如果两个方向犯了相同错误，往返测试仍可能通过，独立的期望字节却能暴露偏差。
 

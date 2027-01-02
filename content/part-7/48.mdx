@@ -165,7 +165,7 @@ raco pkg install my-first-pkg
 
 ## 版本与维护
 
-可以阅读 [Glaze](https://github.com/turlamai/glaze)、[Rivet](https://github.com/turlamai/rivet) 和 [Loom](https://github.com/turlamai/loom) 的项目元数据、测试及文档组织，比较真实工程与本章最小示例的差异。源码布局与发布状态以实际仓库为准，不要求初学者复制大型项目的全部结构。
+可以阅读 [Glaze](https://github.com/turlamai-labs/glaze)、[Rivet](https://github.com/turlamai-labs/rivet) 和 [Loom](https://github.com/turlamai-labs/loom) 的项目元数据、测试及文档组织，比较真实工程与本章最小示例的差异。源码布局与发布状态以实际仓库为准，不要求初学者复制大型项目的全部结构。
 
 - 第一次开发预览可以使用 `0.1.0`，但先确认包元数据支持的版本格式，并明确兼容承诺。
 - 区分包元数据 version、Git tag、提交 SHA 和 Catalog 当前指向的源码；它们并非同一个东西。
@@ -177,7 +177,7 @@ raco pkg install my-first-pkg
 
 上一章介绍 raco 命令，本章介绍包元数据、文档与发布。把它们放到真实项目中：本书使用 Folio 和 Pollen 出版。与一个 Racket 包的 Scribble API 文档不同，这里发布的是有自己目录、章节地址及搜索的整本技术书。
 
-从 [本书构建指南](https://github.com/turlamai/racket-programming/blob/master/pollen-pilot/README.md) 获取完整 Racket 版本和固定 Folio commit。本轮核对的 Folio 修订为 a8f2f6ec3ac02125bc986053fb3a5be9de05278a；不要为了跟随上游 main 而直接替换出版依赖。固定直接依赖还不够，Folio 自带的安装脚本使用锁定的包目录快照，并检查安装的版本。
+从 [本书构建指南](https://github.com/turlamai-labs/racket-programming/blob/master/pollen-pilot/README.md) 获取完整 Racket 版本和固定 Folio commit。本轮核对的 Folio 修订为 a8f2f6ec3ac02125bc986053fb3a5be9de05278a；不要为了跟随上游 main 而直接替换出版依赖。固定直接依赖还不够，Folio 自带的安装脚本使用锁定的包目录快照，并检查安装的版本。
 
 按指南完成隔离安装后，在本书仓库根目录执行（POSIX shell）：
 

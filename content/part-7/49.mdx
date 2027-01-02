@@ -85,13 +85,13 @@ tar xzvf myapp-linux.tar.gz
 
 ## 真实项目：Taskly 的发行流程
 
-阅读 [Taskly](https://github.com/turlamai/taskly) 的 .github/workflows/release.yml 和 shared/spec/UPDATE.md。它使用 Glaze 构建桌面应用，并按平台提供安装包和便携产物。Windows 使用 MSI 等发行形式，macOS 提供 DMG，Linux 提供 AppImage、deb、rpm 等形式；具体已发布资产以对应版本的 Releases 为准。
+阅读 [Taskly](https://github.com/turlamai-labs/taskly) 的 .github/workflows/release.yml 和 shared/spec/UPDATE.md。它使用 Glaze 构建桌面应用，并按平台提供安装包和便携产物。Windows 使用 MSI 等发行形式，macOS 提供 DMG，Linux 提供 AppImage、deb、rpm 等形式；具体已发布资产以对应版本的 Releases 为准。
 
 更新流程还涉及签名清单、版本比较、下载摘要校验与平台安装交接。第 60 章将从真实源码串联这些知识。签名、公证、系统依赖和各平台实际验收不能由一次本机构建替代。
 
 ## 选修：Waybill 与分发层的职责边界
 
-当多种框架都需要下载、校验、安装和更新时，可以把与界面无关的分发能力抽成独立库。[Waybill 固定源码](https://github.com/turlamai/waybill/tree/3159ef849e3b8150a51e8aa009c6b849196afcda)（包元数据 0.1）是这样一个案例。它既不负责 Racket 应用的编译和运行时组装，也不替产品决定升级渠道、可信公钥与权限。
+当多种框架都需要下载、校验、安装和更新时，可以把与界面无关的分发能力抽成独立库。[Waybill 固定源码](https://github.com/turlamai-labs/waybill/tree/3159ef849e3b8150a51e8aa009c6b849196afcda)（包元数据 0.1）是这样一个案例。它既不负责 Racket 应用的编译和运行时组装，也不替产品决定升级渠道、可信公钥与权限。
 
 | 层 | 职责 |
 | --- | --- |
@@ -100,7 +100,7 @@ tar xzvf myapp-linux.tar.gz
 | 操作系统与包管理器 | 平台安装规范、权限、包身份和原生升级管理 |
 | 产品 | 可信密钥、渠道与版本策略、更新交互、失败恢复策略 |
 
-阅读 [Waybill 架构](https://github.com/turlamai/waybill/blob/3159ef849e3b8150a51e8aa009c6b849196afcda/docs/architecture.md) 与 [验收门槛](https://github.com/turlamai/waybill/blob/3159ef849e3b8150a51e8aa009c6b849196afcda/docs/release-acceptance.md)，可区分三类证据：源码测试、真实安装产物检查、消费产品的安装升级验收。该修订已有 DEB、RPM、MSI、DMG 等构建能力，以及校验后放置、文件和目录事务与日志恢复；但不代表 Glaze、Rivet 已完成迁移，也不意味着断电时一定持久化。
+阅读 [Waybill 架构](https://github.com/turlamai-labs/waybill/blob/3159ef849e3b8150a51e8aa009c6b849196afcda/docs/architecture.md) 与 [验收门槛](https://github.com/turlamai-labs/waybill/blob/3159ef849e3b8150a51e8aa009c6b849196afcda/docs/release-acceptance.md)，可区分三类证据：源码测试、真实安装产物检查、消费产品的安装升级验收。该修订已有 DEB、RPM、MSI、DMG 等构建能力，以及校验后放置、文件和目录事务与日志恢复；但不代表 Glaze、Rivet 已完成迁移，也不意味着断电时一定持久化。
 
 更新时要先认证发布元数据，再按平台、版本和策略选择产物，下载时限制大小并校验摘要及必要的签名，最后才交给安装与恢复流程。摘要只能检查与给定值是否一致，可信元数据与可信密钥才提供来源保证。使用包管理器安装的应用应保留包管理器对升级和卸载的所有权。练习时只用临时文件和模拟产物，不操作真实安装目录或生产密钥。
 

@@ -6,11 +6,11 @@
 
 | 章节 | 上游源码修订 | 包元数据 / 成熟度 |
 | --- | --- | --- |
-| 30–31 | [Glaze](https://github.com/turlamai/glaze/tree/47bd2f09f5e21a1e9cfb34572f4d897f5a142944) | 0.20；原生 WebView，0.x 默认 HTTP 或显式 native GLZ1 |
-| 32–33 | [Rivet](https://github.com/turlamai/rivet/tree/1e36e554b64b8881483ed3e4a80405f49cae543c) | 0.17；平台原生桌面界面与 RVT1 |
-| 55 | [Loom](https://github.com/turlamai/loom/tree/bbbc65f226b8ece372adef06ca0d4e9645f01659) | 0.0.2 开发预览；不是 v0.0.1 标签 |
-| 49 | [Waybill](https://github.com/turlamai/waybill/tree/3159ef849e3b8150a51e8aa009c6b849196afcda) | 0.1；源码能力，消费框架迁移尚未验收 |
-| 60 | [Taskly](https://github.com/turlamai/taskly/tree/aff041fe905ed8e7eb99f2acb442e95522e08e2c) | 开发预览，该修订源码可见 BUSL-1.1 |
+| 30–31 | [Glaze](https://github.com/turlamai-labs/glaze/tree/47bd2f09f5e21a1e9cfb34572f4d897f5a142944) | 0.20；原生 WebView，0.x 默认 HTTP 或显式 native GLZ1 |
+| 32–33 | [Rivet](https://github.com/turlamai-labs/rivet/tree/1e36e554b64b8881483ed3e4a80405f49cae543c) | 0.17；平台原生桌面界面与 RVT1 |
+| 55 | [Loom](https://github.com/turlamai-labs/loom/tree/bbbc65f226b8ece372adef06ca0d4e9645f01659) | 0.0.2 开发预览；不是 v0.0.1 标签 |
+| 49 | [Waybill](https://github.com/turlamai-labs/waybill/tree/3159ef849e3b8150a51e8aa009c6b849196afcda) | 0.1；源码能力，消费框架迁移尚未验收 |
+| 60 | [Taskly](https://github.com/turlamai-labs/taskly/tree/aff041fe905ed8e7eb99f2acb442e95522e08e2c) | 开发预览，该修订源码可见 BUSL-1.1 |
 
 该 Taskly 修订的 CI 固定 Rivet `0db8b76396f70dde6d0a9c7935a0bd91d8c066f3` 和 Glaze `f50e9fc133b1c4e08b56e5f9661e7d6672dbcfa6`，不能用各框架单独章节的版本替换。直接源码 pin 不等于完整传递依赖锁。Glaze/Rivet/Waybill/Loom 是独立项目，Taskbook 不依赖这些框架。
 

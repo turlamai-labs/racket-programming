@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-node scripts/check-content.js
+racket scripts/check-content.rkt
 racket scripts/check-racket-syntax.rkt
-node scripts/check-book-examples.js
+racket scripts/check-book-examples.rkt
 raco test examples/taskbook/taskbook-test.rkt
 raco test examples/taskbook/api-test.rkt
-node examples/taskbook/http-smoke.mjs
+racket examples/taskbook/http-smoke.rkt
 raco test examples/taskbook/desktop-test.rkt
 raco make examples/taskbook/desktop.rkt
 raco test tests/web-smoke.rkt

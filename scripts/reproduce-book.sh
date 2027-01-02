@@ -7,25 +7,21 @@ case "${1:-}" in
 esac
 if (( $# > 1 )); then echo "Unexpected arguments" >&2; exit 2; fi
 root=$(cd "$(dirname "$0")/.." && pwd)
-for cmd in git racket raco node tar diff; do
+for cmd in git racket raco tar diff; do
   command -v "$cmd" >/dev/null || { echo "Missing command: $cmd" >&2; exit 2; }
 done
 racket -e '(unless (and (equal? (version) "9.3") (eq? (system-type (quote vm)) (quote chez-scheme))) (raise-user-error (quote reproduce-book) "Full Racket CS 9.3 required"))'
-if [[ "$(node --version)" != "v22.22.0" ]]; then
-  echo "Node.js 22.22.0 is required to match publication CI" >&2
-  exit 2
-fi
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 book_sha=$(git -C "$root" rev-parse HEAD)
-folio_sha=a8f2f6ec3ac02125bc986053fb3a5be9de05278a
+folio_sha=b4a1e6b612c9b0f3ce8017f2e8d9ff7a08b68086
 printf 'Book commit: %s\nFolio commit: %s\n' "$book_sha" "$folio_sha"
 mkdir "$scratch/book"
 git -C "$root" archive "$book_sha" | tar -xf - -C "$scratch/book"
-git clone --quiet https://github.com/turlamai/folio.git "$scratch/folio"
+git clone --quiet https://github.com/turlamai-labs/folio.git "$scratch/folio"
 git -C "$scratch/folio" checkout --quiet --detach "$folio_sha"
 export PLTUSERHOME="$scratch/plt"
-"$scratch/folio/scripts/install"
+racket "$scratch/folio/scripts/install.rkt"
 cd "$scratch/book"
 bash scripts/check-book
 raco folio --output "$scratch/site-a" build

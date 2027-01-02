@@ -14,6 +14,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  # Cancel only obsolete PR runs; never cancel required checks on main.
+  # Each main push has a distinct run ID even when several commits arrive quickly.
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   reproduce:
     runs-on: ubuntu-24.04
@@ -26,9 +32,6 @@ jobs:
         with:
           version: '9.3'
           distribution: full
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '22.22.0'
       - name: Check command validation and shell syntax
         shell: bash
         run: |
